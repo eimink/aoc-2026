@@ -16,13 +16,12 @@ fn part1(input: &str) -> i64 {
     for item in &_data {
         *counts.entry(item).or_insert(0) += 1;
     }
-    let top_three_mul = counts
+    counts
         .iter()
         .sorted_by(|a, b| b.1.cmp(a.1))
         .take(3)
         .map(|(value, _)| **value)
-        .product::<i64>();
-    top_three_mul
+        .product::<i64>()
 }
 
 fn part2(input: &str) -> i64 {
@@ -31,12 +30,11 @@ fn part2(input: &str) -> i64 {
     for item in &_data {
         *counts.entry(item).or_insert(0) += 1;
     }
-    let bottom_three_mul = counts
+    counts
         .iter()
         .k_smallest_by_key(3, |(_, count)| *count)
         .map(|(&value, _)| value)
-        .product::<i64>();
-    bottom_three_mul
+        .product::<i64>()
 }
 
 fn main() {
