@@ -1,5 +1,7 @@
 # Advent of Code — Rust
 
+Refreshing my memory about Rust and it's syntax while trying to have fun. Claude and other agents have been assigned the role of a tutor for this one.
+
 ## Daily loop
 
 ```sh
